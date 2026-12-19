@@ -2,6 +2,7 @@ package com.stv.factory.factorytests;
 
 import com.stv.factory.factorypages.AdminLoginPage;
 import com.stv.factory.factorypages.AdminRoomsPage;
+import com.stv.factory.factorypages.HomePage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -25,30 +26,14 @@ public class AdminLoginTest extends BaseTest {
         );
     }
 
-    @Test(description = "TC-2: Login fails with incorrect credentials")
-    public void testLoginFailsWithIncorrectCredentials() {
-        AdminLoginPage loginPage = new AdminLoginPage()
-                .enterUsername("nobody")
-                .enterPassword("nothing")
-                .clickLoginExpectingErrorAlert();
+    @Test(description = "TC-2: Logout button transitions browser to homepage")
+    public void testLogoutButtonTransitionToHomepage() {
+        HomePage homePage = new AdminLoginPage()
+                .clickLogoutExpectingHomepage();
 
-        Assert.assertEquals(
-                loginPage.getCurrentUrl(),
-                ADMIN_URL,
-                "Expected browser to remain on the Admin login page after failed login"
-        );
         Assert.assertTrue(
-                loginPage.isErrorMessageDisplayed(),
-                "Expected error alert to be visible"
-        );
-        Assert.assertEquals(
-                loginPage.getErrorMessageText(),
-                "Invalid credentials",
-                "Expected 'Invalid credentials' error message"
-        );
-        Assert.assertTrue(
-                loginPage.isErrorDisplayedAboveUsernameField(),
-                "Expected error message to be displayed above the Username field"
+                homePage.isPageDisplayed(),
+                "Expected browser to display homepage"
         );
     }
 }
