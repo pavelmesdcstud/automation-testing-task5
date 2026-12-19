@@ -43,6 +43,6 @@ public class BaseTest {
 
     @AfterClass(description = "Close browser")
     public void tearDownClass() {
-        getDriver().quit();
+        MyDriver.quitDriver();
     }
 }
