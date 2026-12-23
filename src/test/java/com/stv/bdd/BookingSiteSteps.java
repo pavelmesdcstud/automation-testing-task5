@@ -16,6 +16,7 @@ public class BookingSiteSteps {
     private AdminLoginPage loginPage;
     private AdminRoomsPage roomsPage;
     private HomePage homePage;
+    private boolean pastCheckInDateSelectable;
 
     @Given("I am on the admin login page")
     public void openAdminLoginPage() {
@@ -55,6 +56,30 @@ public class BookingSiteSteps {
                 "Expected the Book now link to navigate to the booking section");
         Assert.assertTrue(homePage.isBookingSectionDisplayed(),
                 "Expected the booking section to be visible");
+    }
+
+    @When("I try to select a past date as the check-in date")
+    public void trySelectPastCheckInDate() {
+        pastCheckInDateSelectable = homePage.isPastCheckInDateSelectable();
+    }
+
+    @Then("the past check-in date should not be accepted")
+    public void verifyPastCheckInDateRejected() {
+        Assert.assertFalse(pastCheckInDateSelectable,
+                "Bug-1: the check-in date picker allowed selecting a past date, "
+                        + "check-in input value: " + homePage.getCheckInInputValue());
+    }
+
+    @When("I click the footer {string} quick link")
+    public void clickFooterQuickLink(String linkText) {
+        homePage.clickFooterQuickLink(linkText);
+    }
+
+    @Then("I should be taken to the {string} section")
+    public void verifyFooterQuickLinkSection(String section) {
+        Assert.assertTrue(homePage.getCurrentUrl().contains("#" + section),
+                "Bug-2: the footer quick link did not navigate to the #"
+                        + section + " section, current URL: " + homePage.getCurrentUrl());
     }
 
     @After
