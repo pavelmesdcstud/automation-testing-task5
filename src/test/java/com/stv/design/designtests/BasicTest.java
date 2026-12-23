@@ -24,7 +24,7 @@ public class BasicTest {
     }
 
     @AfterClass
-    public void afterClass() throws Exception {
-        getDriver().quit();
+    public void afterClass() {
+        MyDriver.quitDriver();
     }
 }
